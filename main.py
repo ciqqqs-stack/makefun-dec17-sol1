@@ -3,6 +3,10 @@
 Variant: EMA(5/15) trend + 12h momentum, top-3, moderate sizing.
 Dev check (kit 136-bar downtrend window, local simulator): -$573 vs
 buy-and-hold -$858; absolute PnL negative, edge came from sitting in cash.
+Reviewed before submission: parameters kept as built; the balanced variant
+trades more than its siblings, so its fee drag is the known weakness. A
+second pass confirmed the activity floor still fires if the trend gate
+keeps the bot flat for the whole window.
 Long-only cross-sectional trend/momentum with a volatility gate. Deterministic:
 no clock, no environment, no randomness. Orders decided on bar k fill at bar
 k+1 open (harness latency), so entries require a confirmed close-based signal
